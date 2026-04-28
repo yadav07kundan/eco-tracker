@@ -28,7 +28,7 @@ app.get("/", (req, res) => {
 });
 
 // connect MongoDB
-mongoose.connect("mongodb://127.0.0.1:27017/eco-tracker")
+mongoose.connect("mongodb+srv://yadav07kundan_db_user:eAMBZEqoPkjKcBnY@cluster0.a68pxof.mongodb.net/ecotracker?retryWrites=true&w=majority")
 .then(() => console.log("MongoDB connected"))
 .catch(err => console.log(err));
 
