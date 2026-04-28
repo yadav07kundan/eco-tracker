@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import axios from "axios";
 
+const BASE_URL = "https://eco-tracker-w6zu.onrender.com";
+
 // 📊 CHART IMPORTS
 import {
   Chart as ChartJS,
@@ -44,10 +46,10 @@ function App() {
   }
 
   try {
-    const res = await axios.post("http://localhost:5000/api/auth/login", {
-      email,
-      password
-    });
+  const res = await axios.post(`${BASE_URL}/api/auth/login`, {
+    email,
+    password
+  });
 
     setUserId(res.data.userId);
     setLoggedIn(true);
@@ -71,7 +73,7 @@ const register = async () => {
   }
 
   try {
-    const res = await axios.post("http://localhost:5000/api/auth/register", {
+    const res = await axios.post(`${BASE_URL}/api/auth/register`, {
       name: email.split("@")[0], // simple name
       email,
       password
@@ -101,7 +103,7 @@ const register = async () => {
   }
 
   try {
-    const res = await axios.post("http://localhost:5000/api/habits/add", {
+    const res = await axios.post(`${BASE_URL}/api/habits/add`, {
       userId,
       action
     });
@@ -125,7 +127,7 @@ const register = async () => {
         //FETCH HABITS
  const fetchHabits = async () => {
   try {
-    const res = await axios.get(`http://localhost:5000/api/habits/${userId}`);
+    const res = await axios.get(`${BASE_URL}/api/habits/${userId}`);
     setHabits(res.data.habits);
     setTotalPoints(res.data.totalPoints);
 
@@ -146,7 +148,7 @@ const register = async () => {
   // 🏆 FETCH LEADERBOARD
   const fetchLeaderboard = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/users/leaderboard");
+      const res = await axios.get(`${BASE_URL}/api/users/leaderboard`);
       setLeaderboard(res.data);
     } catch (err) {
       alert("Error fetching leaderboard");
