@@ -76,12 +76,12 @@ const register = async () => {
     return;
   }
 
-  try {
-    const res = await axios.post(`${BASE_URL}/api/auth/register`, {
-      name: email.split("@")[0], // simple name
-      email,
-      password
-    });
+ try {
+  await axios.post(`${BASE_URL}/api/auth/register`, {
+    name: email.split("@")[0],
+    email,
+    password
+  });
 
     alert("Account created successfully ✅");
 
