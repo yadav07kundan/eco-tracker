@@ -1,7 +1,8 @@
+
+// ✅ ALL imports at the very top
+
 import React, { useState } from "react";
 import axios from "axios";
-
-const BASE_URL = "https://eco-tracker-w6zu.onrender.com";
 
 // 📊 CHART IMPORTS
 import {
@@ -16,8 +17,11 @@ import {
 
 import { Bar } from "react-chartjs-2";
 
-// REGISTER CHART
+// ✅ REGISTER
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
+
+// ✅ THEN constants
+const BASE_URL = "https://eco-tracker-w6zu.onrender.com";
 
 function App() {
   const [userId, setUserId] = useState("");
